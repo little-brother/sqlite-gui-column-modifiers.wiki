@@ -8,8 +8,32 @@ Any custom function with a single argument may be used as a simple text modifica
  
 # How to create own plugin
 The repository contains several plugins. Most of them are simplified to be a good start point. There are 5 functions that may be implemented depends your needs:
-1. `BOOL __stdcall setText(HWND hListWnd, int colNo, const unsigned char* data, int dataLen, int dataType, TCHAR* output16)`
-2. `BOOL __stdcall setColor(NMLVCUSTOMDRAW* pCustomDraw, const unsigned char* data, int dataLen, int dataType)`
-3. `BOOL __stdcall render(NMLVCUSTOMDRAW* pCustomDraw, const unsigned char* data, int dataLen, int dataType)`
-4. `BOOL __stdcall activate(HWND hListWnd, int colNo, TCHAR* err16)`
-5. `BOOL __stdcall deactivate(HWND hListWnd, int colNo)`
+1. `BOOL __stdcall setText(HWND hListWnd, int colNo, const unsigned char* data, int dataLen, int dataType, TCHAR* output16)`<br>
+    You should implement this function if you want to change a cell text. 
+    * `hListWnd` is an window handle with a dataset
+    * `colNo` is a current modifier column (nodifier can be applyed to several columns)
+    * `data` contains a `TCHAR`/`wchar_t` string if `dataType` is not `SQLITE_BLOB`.
+    * `dataLen` provides a size of BLOB or a string length. 
+    * `dataType` is one of `SQLITE_TEXT`, `SQLITE_INTEGER`, `SQLITE_FLOAT`, `SQLITE_BLOB` and `SQLITE_NULL`. The plugin has to define these constants itself.
+
+    The return value have to be `TRUE` if you want to change a default text.
+
+   Example: [lowercase](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/lowercase/src/main.c)-plugin. 
+2. `BOOL __stdcall setColor(NMLVCUSTOMDRAW* pCustomDraw, const unsigned char* data, int dataLen, int dataType)`<br>
+   This function should be defined to change cell colors. <br>
+    * `pCustomDraw` is a pointer to a [paint structure](https://learn.microsoft.com/en-us/windows/win32/api/commctrl/ns-commctrl-nmlvcustomdraw) paint structure. You should include `commctrl.h` to define it.
+    * Last 3 arguments are same to `setText`-arguments.
+
+    The return value is not used currently. Should be `TRUE`.
+
+   Example: [heatmap](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/heatmap/src/main.c)-plugin.
+3. `BOOL __stdcall render(NMLVCUSTOMDRAW* pCustomDraw, const unsigned char* data, int dataLen, int dataType)`<br>
+   This function should be implemented to change cell render. <br>
+    * `pCustomDraw` is a pointer to a [paint structure](https://learn.microsoft.com/en-us/windows/win32/api/commctrl/ns-commctrl-nmlvcustomdraw) paint structure. You should include `commctrl.h` to define it.
+    * Last 3 arguments are same to `setText`-arguments.
+
+    The return value should be `TRUE` to ignore default render.
+
+   Example: [0__100](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/0__100/src/main.c)-plugin.
+4. `BOOL __stdcall activate(HWND hListWnd, int colNo, TCHAR* err16)`<br>
+5. `BOOL __stdcall deactivate(HWND hListWnd, int colNo)`<br>
