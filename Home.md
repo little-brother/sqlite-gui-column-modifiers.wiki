@@ -15,25 +15,30 @@ The repository contains several plugins. Most of them are simplified to be a goo
     * `data` contains a `TCHAR`/`wchar_t` string if `dataType` is not `SQLITE_BLOB`.
     * `dataLen` provides a size of BLOB or a string length. 
     * `dataType` is one of `SQLITE_TEXT`, `SQLITE_INTEGER`, `SQLITE_FLOAT`, `SQLITE_BLOB` and `SQLITE_NULL`. The plugin has to define these constants itself.
+    * `output16` is an output buffer. Max. length is `1024`.
 
     The return value have to be `TRUE` if you want to change a default text.
 
    Example: [lowercase](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/lowercase/src/main.c)-plugin. 
 2. `BOOL __stdcall setColor(NMLVCUSTOMDRAW* pCustomDraw, const unsigned char* data, int dataLen, int dataType)`<br>
    This function should be defined to change cell colors. <br>
-    * `pCustomDraw` is a pointer to a [paint structure](https://learn.microsoft.com/en-us/windows/win32/api/commctrl/ns-commctrl-nmlvcustomdraw) paint structure. You should include `commctrl.h` to define it.
+    * `pCustomDraw` is a pointer to a [paint structure](https://learn.microsoft.com/en-us/windows/win32/api/commctrl/ns-commctrl-nmlvcustomdraw). You should include `commctrl.h` to define it.
     * Last 3 arguments are same to `setText`-arguments.
 
     The return value is not used currently. Should be `TRUE`.
 
-   Example: [heatmap](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/heatmap/src/main.c)-plugin.
+    Example: [heatmap](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/heatmap/src/main.c)-plugin.
 3. `BOOL __stdcall render(NMLVCUSTOMDRAW* pCustomDraw, const unsigned char* data, int dataLen, int dataType)`<br>
-   This function should be implemented to change cell render. <br>
+    This function should be implemented to change cell render. <br>
     * `pCustomDraw` is a pointer to a [paint structure](https://learn.microsoft.com/en-us/windows/win32/api/commctrl/ns-commctrl-nmlvcustomdraw) paint structure. You should include `commctrl.h` to define it.
     * Last 3 arguments are same to `setText`-arguments.
 
     The return value should be `TRUE` to ignore default render.
 
-   Example: [0__100](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/0__100/src/main.c)-plugin.
+    Example: [0__100](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/0__100/src/main.c)-plugin.
 4. `BOOL __stdcall activate(HWND hListWnd, int colNo, TCHAR* err16)`<br>
+    Implement it if you need to make some initilization work. If some error occurs then the function should returns FALSE and put a cause to `err16`-buffer (max. length is 255).  
+
+    Example: [heatmap](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/heatmap/src/main.c)-plugin (to calculate min and max value in a column and to store these values as a property).
 5. `BOOL __stdcall deactivate(HWND hListWnd, int colNo)`<br>
+    This function is to free resources. The return value is ignored. Should be `TRUE`.
