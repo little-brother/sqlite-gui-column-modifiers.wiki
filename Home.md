@@ -37,8 +37,10 @@ The repository contains several plugins. Most of them are simplified to be a goo
 
     Example: [0__100](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/0__100/src/main.c)-plugin.
 4. `BOOL __stdcall activate(HWND hListWnd, int colNo, TCHAR* err16)`<br>
-    Implement it if you need to make some initilization work. If some error occurs then the function should returns FALSE and put a cause to `err16`-buffer (max. length is 255).  
+    Implement it if you need to make some initilization work. On an error the function should return `FALSE` and put a cause to `err16`-buffer (max. length is `255`).  
 
     Example: [heatmap](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/heatmap/src/main.c)-plugin (to calculate min and max value in a column and to store these values as a property).
 5. `BOOL __stdcall deactivate(HWND hListWnd, int colNo)`<br>
     This function is to free resources. The return value is ignored. Should be `TRUE`.
+
+    Example: [heatmap](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/heatmap/src/main.c)-plugin.
