@@ -30,7 +30,7 @@ The repository contains several plugins. Most of them are simplified to be a goo
     Example: [heatmap](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/heatmap/src/main.c)-plugin.
 3. `BOOL __stdcall render(NMLVCUSTOMDRAW* pCustomDraw, const unsigned char* data, int dataLen, int dataType)`<br>
     This function should be implemented to change cell render. <br>
-    * `pCustomDraw` is a pointer to a [paint structure](https://learn.microsoft.com/en-us/windows/win32/api/commctrl/ns-commctrl-nmlvcustomdraw) paint structure. You should include `commctrl.h` to define it.
+    * `pCustomDraw` is a pointer to a [paint structure](https://learn.microsoft.com/en-us/windows/win32/api/commctrl/ns-commctrl-nmlvcustomdraw). You should include `commctrl.h` to define it.
     * Last 3 arguments are same to `setText`-arguments.
 
     The return value should be `TRUE` to ignore default render.
