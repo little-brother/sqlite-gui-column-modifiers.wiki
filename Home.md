@@ -8,7 +8,7 @@ Any custom function with a single argument may be used as a simple text modifica
  
 # How to create own plugin
 The repository contains several plugins. Most of them are simplified to be a good start point. There are 5 functions that may be implemented depends your needs:
-1. `BOOL __stdcall setText(HWND hListWnd, int colNo, const unsigned char* data, int dataLen, int dataType, TCHAR* output16)`<br>
+1. **`BOOL __stdcall setText(HWND hListWnd, int colNo, const unsigned char* data, int dataLen, int dataType, TCHAR* output16)`**<br>
     You should implement this function if you want to change a cell text. 
     * `hListWnd` is an window handle with a dataset
     * `colNo` is a current modifier column (nodifier can be applyed to several columns)
@@ -20,7 +20,7 @@ The repository contains several plugins. Most of them are simplified to be a goo
     The return value have to be `TRUE` if you want to change a default text.
 
    Example: [lowercase](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/lowercase/src/main.c)-plugin. 
-2. `BOOL __stdcall setColor(NMLVCUSTOMDRAW* pCustomDraw, const unsigned char* data, int dataLen, int dataType)`<br>
+2. **`BOOL __stdcall setColor(NMLVCUSTOMDRAW* pCustomDraw, const unsigned char* data, int dataLen, int dataType)`**<br>
    This function should be defined to change cell colors. <br>
     * `pCustomDraw` is a pointer to a [paint structure](https://learn.microsoft.com/en-us/windows/win32/api/commctrl/ns-commctrl-nmlvcustomdraw). You should include `commctrl.h` to define it.
     * Last 3 arguments are same to `setText`-arguments.
@@ -28,7 +28,7 @@ The repository contains several plugins. Most of them are simplified to be a goo
     The return value is not used currently. Should be `TRUE`.
 
     Example: [heatmap](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/heatmap/src/main.c)-plugin.
-3. `BOOL __stdcall render(NMLVCUSTOMDRAW* pCustomDraw, const unsigned char* data, int dataLen, int dataType)`<br>
+3. **`BOOL __stdcall render(NMLVCUSTOMDRAW* pCustomDraw, const unsigned char* data, int dataLen, int dataType)`**<br>
     This function should be implemented to change cell render. <br>
     * `pCustomDraw` is a pointer to a [paint structure](https://learn.microsoft.com/en-us/windows/win32/api/commctrl/ns-commctrl-nmlvcustomdraw). You should include `commctrl.h` to define it.
     * Last 3 arguments are same to `setText`-arguments.
@@ -36,11 +36,11 @@ The repository contains several plugins. Most of them are simplified to be a goo
     The return value should be `TRUE` to ignore default render.
 
     Example: [0__100](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/0__100/src/main.c)-plugin.
-4. `BOOL __stdcall activate(HWND hListWnd, int colNo, TCHAR* err16)`<br>
+4. **`BOOL __stdcall activate(HWND hListWnd, int colNo, TCHAR* err16)`**<br>
     Implement it if you need to make some initilization work. On an error the function should return `FALSE` and put a cause to `err16`-buffer (max. length is `255`).  
 
     Example: [heatmap](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/heatmap/src/main.c)-plugin (to calculate min and max value in a column and to store these values as a property).
-5. `BOOL __stdcall deactivate(HWND hListWnd, int colNo)`<br>
+5. **`BOOL __stdcall deactivate(HWND hListWnd, int colNo)`**<br>
     This function is to free resources. The return value is ignored. Should be `TRUE`.
 
     Example: [heatmap](https://github.com/little-brother/sqlite-gui-column-modifiers/blob/main/heatmap/src/main.c)-plugin.
